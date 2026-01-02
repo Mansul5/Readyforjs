@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="citation.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="citation.html">Citations</a>
+            <a href="meteo.html">Méteo</a>
+        </nav>
+    </header>
+
+    <h1 class="premier">Random, Manipulation du DOM</h1>
+
+    <div class="container">
+        <h1> Générateur de Citations </h1>
+        
+        <div class="quote-container" id="quoteContainer">
+            <div class="quote-text" id="quoteText">
+                Cliquez sur le bouton pour découvrir une citation inspirante !
+            </div>
+            <div class="quote-author" id="quoteAuthor"></div>
+        </div>
+
+        <button id="newQuoteBtn">Nouvelle Citation</button>
+        <button id="categoryBtn" >Citation Programmation</button>
+    </div>
+
+    <div class="code">
+        <h1>Code pour le générateur de citations</h1>
+       <pre>
+        <code class="language-javascript" id="codeBlock">
+            &lt;script&gt;
+        // Étape 1 : Sélection des éléments du DOM
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const quoteContainer = document.getElementById('quoteContainer');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+
+        // Étape 2 : Base de données locale de citations
+        const quotesDatabase = [
+            {
+                content: "La seule façon de faire du bon travail est d'aimer ce que vous faites.",
+                author: "Steve Jobs",
+                category: "travail"
+            },
+            {
+                content: "L'imagination est plus importante que la connaissance.",
+                author: "Albert Einstein",
+                category: "créativité"
+            },
+            {
+                content: "Le succès c'est tomber sept fois et se relever huit.",
+                author: "Proverbe japonais",
+                category: "persévérance"
+            },
+            {
+                content: "Soyez vous-même, tous les autres sont déjà pris.",
+                author: "Oscar Wilde",
+                category: "authenticité"
+            },
+            {
+                content: "Il n'y a que deux façons de vivre sa vie : l'une en faisant comme si rien n'était un miracle, l'autre en faisant comme si tout était un miracle.",
+                author: "Albert Einstein",
+                category: "philosophie"
+            },
+            {
+                content: "Le meilleur moment pour planter un arbre était il y a 20 ans. Le deuxième meilleur moment est maintenant.",
+                author: "Proverbe chinois",
+                category: "action"
+            },
+            {
+                content: "Ne vous laissez pas décourager par ce que vous ne pouvez pas faire. Faites ce que vous pouvez faire.",
+                author: "John Wooden",
+                category: "motivation"
+            },
+            {
+                content: "La programmation, c'est l'art de résoudre un problème que vous n'aviez pas quand vous n'aviez pas d'ordinateur.",
+                author: "David Gauntlett",
+                category: "programmation"
+            },
+            {
+                content: "Apprendre sans réfléchir est vain. Réfléchir sans apprendre est dangereux.",
+                author: "Confucius",
+                category: "apprentissage"
+            },
+            {
+                content: "Le code est comme l'humour. Quand vous devez l'expliquer, c'est mauvais.",
+                author: "Cory House",
+                category: "programmation"
+            },
+            {
+                content: "Il faut viser la lune, parce qu'au moins, si vous échouez, vous finissez dans les étoiles.",
+                author: "Oscar Wilde",
+                category: "ambition"
+            },
+            {
+                content: "L'erreur n'annule pas la valeur de l'effort accompli.",
+                author: "Proverbe africain",
+                category: "effort"
+            }
+        ];
+
+        // Variable pour éviter les répétitions
+        let usedQuotes = [];
+
+        // Fonction pour récupérer une citation aléatoire
+        function getRandomQuote() {
+            // Si toutes les citations ont été utilisées, reset
+            if (usedQuotes.length === quotesDatabase.length) {
+                usedQuotes = [];
+            }
+
+            // Filtrer les citations non utilisées
+            const availableQuotes = quotesDatabase.filter((quote, index) => 
+                !usedQuotes.includes(index)
+            );
+
+            // Sélectionner une citation aléatoire
+            const randomIndex = Math.floor(Math.random() * availableQuotes.length);
+            const selectedQuote = availableQuotes[randomIndex];
+
+            // Marquer comme utilisée
+            const originalIndex = quotesDatabase.indexOf(selectedQuote);
+            usedQuotes.push(originalIndex);
+
+            return selectedQuote;
+        }
+
+        // Fonction pour afficher une nouvelle citation
+        function fetchQuote() {
+            // Effet de chargement rapide
+            newQuoteBtn.disabled = true;
+            quoteText.textContent = "Nouvelle citation...";
+            quoteAuthor.textContent = "";
+            quoteContainer.classList.add('loading');
+
+            // Simuler un petit délai pour l'effet
+            setTimeout(() => {
+                const quote = getRandomQuote();
+                displayQuote(quote.content, quote.author);
+                
+                newQuoteBtn.disabled = false;
+                quoteContainer.classList.remove('loading');
+            }, 300);
+        }
+
+        // Étape 3 : Fonction pour afficher la citation
+        function displayQuote(content, author) {
+            quoteText.textContent = `"${content}"`;
+            quoteAuthor.textContent = `— ${author}`;
+        }
+
+        // Étape 4 : Fonction pour afficher les erreurs
+        function displayError() {
+            quoteText.textContent = "Oups ! Impossible de charger une citation.";
+            quoteAuthor.textContent = "Vérifiez votre connexion internet.";
+            quoteContainer.classList.add('error');
+        }
+
+       
+        // Fonction pour récupérer une citation par catégorie
+        function getQuoteByCategory(category) {
+            const categoryQuotes = quotesDatabase.filter(quote => 
+                quote.category === category
+            );
+            
+            if (categoryQuotes.length === 0) return null;
+            
+            const randomIndex = Math.floor(Math.random() * categoryQuotes.length);
+            return categoryQuotes[randomIndex];
+        }
+
+        // Événement pour le bouton catégorie
+        categoryBtn.addEventListener('click', () => {
+            const quote = getQuoteByCategory('programmation');
+            if (quote) {
+                displayQuote(quote.content, quote.author);
+            }
+        });
+
+        // Événements
+        newQuoteBtn.addEventListener('click', fetchQuote);
+
+        // Charger une citation au démarrage
+        fetchQuote();
+    &lt;/script&gt;
+        </code>
+       </pre>
+    </div>
+
+    <script>
+        // Étape 1 : Sélection des éléments du DOM
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const quoteContainer = document.getElementById('quoteContainer');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+
+        // Étape 2 : Base de données locale de citations
+        const quotesDatabase = [
+            {
+                content: "La seule façon de faire du bon travail est d'aimer ce que vous faites.",
+                author: "Steve Jobs",
+                category: "travail"
+            },
+            {
+                content: "L'imagination est plus importante que la connaissance.",
+                author: "Albert Einstein",
+                category: "créativité"
+            },
+            {
+                content: "Le succès c'est tomber sept fois et se relever huit.",
+                author: "Proverbe japonais",
+                category: "persévérance"
+            },
+            {
+                content: "Soyez vous-même, tous les autres sont déjà pris.",
+                author: "Oscar Wilde",
+                category: "authenticité"
+            },
+            {
+                content: "Il n'y a que deux façons de vivre sa vie : l'une en faisant comme si rien n'était un miracle, l'autre en faisant comme si tout était un miracle.",
+                author: "Albert Einstein",
+                category: "philosophie"
+            },
+            {
+                content: "Le meilleur moment pour planter un arbre était il y a 20 ans. Le deuxième meilleur moment est maintenant.",
+                author: "Proverbe chinois",
+                category: "action"
+            },
+            {
+                content: "Ne vous laissez pas décourager par ce que vous ne pouvez pas faire. Faites ce que vous pouvez faire.",
+                author: "John Wooden",
+                category: "motivation"
+            },
+            {
+                content: "La programmation, c'est l'art de résoudre un problème que vous n'aviez pas quand vous n'aviez pas d'ordinateur.",
+                author: "David Gauntlett",
+                category: "programmation"
+            },
+            {
+                content: "Apprendre sans réfléchir est vain. Réfléchir sans apprendre est dangereux.",
+                author: "Confucius",
+                category: "apprentissage"
+            },
+            {
+                content: "Le code est comme l'humour. Quand vous devez l'expliquer, c'est mauvais.",
+                author: "Cory House",
+                category: "programmation"
+            },
+            {
+                content: "Il faut viser la lune, parce qu'au moins, si vous échouez, vous finissez dans les étoiles.",
+                author: "Oscar Wilde",
+                category: "ambition"
+            },
+            {
+                content: "L'erreur n'annule pas la valeur de l'effort accompli.",
+                author: "Proverbe africain",
+                category: "effort"
+            }
+        ];
+
+        // Variable pour éviter les répétitions
+        let usedQuotes = [];
+
+        // Fonction pour récupérer une citation aléatoire
+        function getRandomQuote() {
+            // Si toutes les citations ont été utilisées, reset
+            if (usedQuotes.length === quotesDatabase.length) {
+                usedQuotes = [];
+            }
+
+            // Filtrer les citations non utilisées
+            const availableQuotes = quotesDatabase.filter((quote, index) => 
+                !usedQuotes.includes(index)
+            );
+
+            // Sélectionner une citation aléatoire
+            const randomIndex = Math.floor(Math.random() * availableQuotes.length);
+            const selectedQuote = availableQuotes[randomIndex];
+
+            // Marquer comme utilisée
+            const originalIndex = quotesDatabase.indexOf(selectedQuote);
+            usedQuotes.push(originalIndex);
+
+            return selectedQuote;
+        }
+
+        // Fonction pour afficher une nouvelle citation
+        function fetchQuote() {
+            // Effet de chargement rapide
+            newQuoteBtn.disabled = true;
+            quoteText.textContent = "Nouvelle citation...";
+            quoteAuthor.textContent = "";
+            quoteContainer.classList.add('loading');
+
+            // Simuler un petit délai pour l'effet
+            setTimeout(() => {
+                const quote = getRandomQuote();
+                displayQuote(quote.content, quote.author);
+                
+                newQuoteBtn.disabled = false;
+                quoteContainer.classList.remove('loading');
+            }, 300);
+        }
+
+        // Étape 3 : Fonction pour afficher la citation
+        function displayQuote(content, author) {
+            quoteText.textContent = `"${content}"`;
+            quoteAuthor.textContent = `— ${author}`;
+        }
+
+        // Étape 4 : Fonction pour afficher les erreurs
+        function displayError() {
+            quoteText.textContent = "Oups ! Impossible de charger une citation.";
+            quoteAuthor.textContent = "Vérifiez votre connexion internet.";
+            quoteContainer.classList.add('error');
+        }
+
+       
+        // Fonction pour récupérer une citation par catégorie
+        function getQuoteByCategory(category) {
+            const categoryQuotes = quotesDatabase.filter(quote => 
+                quote.category === category
+            );
+            
+            if (categoryQuotes.length === 0) return null;
+            
+            const randomIndex = Math.floor(Math.random() * categoryQuotes.length);
+            return categoryQuotes[randomIndex];
+        }
+
+        // Événement pour le bouton catégorie
+        categoryBtn.addEventListener('click', () => {
+            const quote = getQuoteByCategory('programmation');
+            if (quote) {
+                displayQuote(quote.content, quote.author);
+            }
+        });
+
+        // Événements
+        newQuoteBtn.addEventListener('click', fetchQuote);
+
+        // Charger une citation au démarrage
+        fetchQuote();
+    </script>
+    <a href="meteo.html">Au suivant</a>
+    <!-- Prism JS pour le traitement -->
+     <pre>
+            <footer style="background-color: blue; color: white; padding: 20px; margin: 20px;">
+        Creér avec la passion d'apprendre et de transmettre 🙌🏾. Souleymane THIAO &copy;
+    </footer>
+     </pre>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <!-- Langages additionnels si besoin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</body>
+</html>

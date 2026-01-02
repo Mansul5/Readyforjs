@@ -1,0 +1,160 @@
+*{
+            justify-content: center;
+            align-items: center;
+             font-family: 'JetBrains Mono', monospace;
+        }
+        body{
+            background-color: black;
+        }
+        body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('pexels-markusspiske-1089438.jpg'); /* Si tu as une image */
+    filter: blur(15px);
+    z-index: -1;
+}
+
+nav{
+    display: flex;
+    gap: 20px; 
+}
+nav a{
+    color: white; 
+    font-size: 1.5rem;
+
+}
+      
+h1{
+  font-size: 3rem; 
+  text-align: center;
+  color:blue; 
+}
+.quote-text {
+    font-size: 2rem;
+    text-align: center;
+    color:white;
+    margin: 20px 0;
+}
+.quote-author {
+    text-align: justify;
+    color: red;
+    text-decoration: underline;
+    font-style: italic;
+    font-size: 1.5rem;
+    padding: 10px;
+    margin: 15px 0;
+
+}
+#newQuoteBtn{
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    padding: 10px 20px;
+    margin: 20px;
+    border: none;
+    color: white;
+    border-radius: 12px;
+    display: inline-block;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-align: center;
+}
+#newQuoteBtn:hover {
+    background-color:red;
+    color: white;
+    text-decoration: underline;
+}
+#categoryBtn{
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    padding: 10px 20px;
+    margin: 20px;
+    border: none;
+    color: white;
+    border-radius: 12px;
+    display: inline-block;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-align: center;
+    
+}
+#categoryBtn:hover {
+     background-color:red;
+    text-decoration: underline;
+}
+.container {
+    justify-content: center;
+    align-items: center;
+    border:10px solid rgb(81, 15, 107) ;
+    color: white;
+    background-color: transparent;
+    padding: 16px;
+    margin: 20px auto;
+    text-align: center;
+      
+        
+    
+
+    box-shadow: 
+        0 10px 30px blue,      /* Ombre bleue douce */
+        0 0 50px red,         /* Glow rouge subtil */
+        inset 0 0 100px black;    /* Ombre interne pour la profondeur */
+    
+    transition: all 0.3s ease;
+
+
+}
+.container:hover {
+    /* Intensifie la profondeur au hover */
+    box-shadow: 
+        0 20px 30px rgb(133, 133, 97),      /* Ombre plus forte */
+        0 0 50px  rgb(46, 77, 97)9,         /* Glow plus intense */
+        inset 0 0 100px rgb(40, 30, 131) ;    /* Plus sombre à l'intérieur */
+    
+    transform: translateY(-5px);  
+    cursor: pointer;              
+}
+/*.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff00, transparent);
+    animation: scanline 3s linear infinite;
+}*/
+
+@keyframes scanline {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(500px); opacity: 0; }
+}
+.premier {
+    font-size: 4rem;
+    color: blue;
+    text-align: center;
+}
+#codeBlock ,  code, pre, .highlight, .code{
+  
+    background: transparent !important;
+    background-color: transparent !important;
+}
+   a {
+    border: none;
+    border-bottom: 1px sold rgb(3, 70, 18); 
+    text-decoration: none;
+    border-radius : 5px;
+    padding: 15px;
+    background-color: blue;
+    margin: 20px;
+    color: white;
+    display: block;
+    text-align: center;
+    font-size: 2rem;
+   }
+   a:hover{
+    background-color: darkmagenta;
+    color:white;
+    text-decoration: underline;
+   }

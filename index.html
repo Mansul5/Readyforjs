@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doing JavaScript</title>
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="citation.html">Citations</a>
+            <a href="meteo.html">Méteo</a>
+        </nav>
+    </header>
+    
+   <h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="Logo" style="width: 150px; height: auto; vertical-align: middle; margin-right: 10px;">
+    Welcome
+</h1>
+<h2 id="glow">Vous venez de franchir le portail d'Absurdia 🌌</h2>
+ <p id="titre"></p>
+
+<h2> La methode object.entries</h2>
+    <p>
+        La méthode <code style="color: white; background-color: green;">Object.entries()</code> est utilisée pour renvoyer un tableau contenant les paires clé-valeur d'un objet. Chaque paire est représentée sous la forme d'un tableau à deux éléments, où le premier élément est la clé et le second est la valeur.
+    </p>
+    
+    <h3>La Princesse 👸🏾</h3>
+    <p id="test">This is a simple HTML page to demonstrate JavaScript integration.</p>
+    <h2>
+        Voici le code qui a permis d'avoir ce résultat
+    </h2>
+    <pre><code  class="language-javascript">//les objets 
+//object.entries 
+const personnages = {
+    nom : "valerie",
+    power : "rouge à lévres mortel",
+    city : "Absurdia",
+    sexe : "féminine",
+    age : 34 
+};
+
+let awesomePers = "";
+for (let [person, valeur] of Object.entries(personnages)) {
+    awesomePers += `${person} : ${valeur} <br>`;
+}
+document.getElementById("test").innerHTML = awesomePers;
+
+//constructor 
+function Personnage (nom, power, city, sexe, age) {
+    this.nom = nom; 
+    this.power = power;
+    this.city = city;
+    this.sexe = sexe;
+    this.age = age;
+    this.getInfo = function() {
+        return `${this.nom} a le pouvoir de ${this.power} et vit à ${this.city}.`;
+    };
+}
+
+//creation d'instances de l'objet Personnage
+let hortense = new Personnage("Hortense", "voix qui brise les verres", "Absurdia", "féminine", 22);
+let luck = new Personnage("Luck", "métamorphose en papier toilette", "Absurdia", "masculin", 16);
+
+//Prototypes
+Personnage.prototype.mission = "Rendre plus absurde Absurdia";
+Personnage.prototype.changerDeclaration = function(nouvelleDeclaration) {
+    this.declaration = nouvelleDeclaration;
+    return this.declaration;
+};
+
+luck.changerDeclaration("Grâce à moi, les Absurdiens ne manquent plus de papier toilette !");</code></pre>
+
+<i>A noter que les <b>${quelque chose}</b>, ce n'est pas pour invoquer du cash en dollars mais c'est plutot ce qu'on appel <code style="color: white; background-color: green; padding: 5px; margin: 5px;">template</code>. <br>
+Ils permettent d'afficher de manière plus élégante nos variables. </i>
+    <h2>Les événements en JS</h2>
+    <p>
+        Contrairement à Absurdia où les événements sont des fêtes pompeuses au palais ou à la place Blue Date ,
+        les événements en JS représentent toutes les interactions entre l'utilisateur et la page web (clics, survol, saisie...) ainsi que les actions automatiques du navigateur (chargement, redimensionnement...).
+    </p>
+    
+    <table>
+        <tr id="head">
+            <td>Événements</td>
+            <td>Descriptions</td>
+        </tr>
+        <tr>
+            <td>onchange</td>
+            <td>Quand un élément HTML change</td>
+        </tr>
+        <tr>
+            <td>onclick</td>
+            <td>Quand un utilisateur clique sur un élément HTML</td>
+        </tr>
+        <tr>
+            <td>onmouseover</td>
+            <td>Quand l'utilisateur survole un élément HTML</td>
+        </tr>
+        <tr>
+            <td>onmouseout</td>
+            <td>Quand l'utilisateur éloigne la souris d'un élément HTML</td>
+        </tr>
+        <tr>
+            <td>onkeydown</td>
+            <td>Quand l'utilisateur appuie sur une touche du clavier</td>
+        </tr>
+        <tr>
+            <td>onload</td>
+            <td>Quand le navigateur a terminer de charger</td>
+        </tr>
+
+    </table>
+    <div id="event">
+        
+        <button onclick="document.getElementById('event').innerHTML=Date()">L'heure à Absurdia</button>
+    </div>
+    <h3>Le code pour le bouton d'événement</h3>
+   <pre>
+    <code class="language-javascript">
+        
+        &lt;div id="event"&gt;
+        
+        &lt;button onclick="document.getElementById('event').innerHTML=Date()">L'heure à Absurdia &lt;/button &gt;
+    &lt;/div &gt;
+        </code>
+    </pre>
+    <div class="chaine">
+        <h2>Les méthodes de chaîne</h2>
+        <p>Voici une liste de quelques méthodes sur les chaînes</p>
+        <ul>
+        <li>String length</li>
+        <li>String charAt()</li>
+        <li>String charCodeAt()</li>
+        <li>String codePointAt()</li>
+        <li>String concat()</li>
+
+    </ul>
+    <p class="italique">Vous trouverez une liste plus exhaustive sur <a href="https://www.w3schools.com/js/js_string_methods.asp" style="text-decoration: none; color: green;">W3schools</a></p>
+    <h3>Quelques exemples</h3>
+    <dl>
+        <dt>Length</dt>
+        <dd>Renvoie la longueur d'une chaine</dd>
+    </dl>
+    <i>Exemple</i>
+    <pre>
+    <code class="language-javascript">
+        &lt;script&gt;
+        let text= "Jane déclare : 'ho merde ! pourquoi le réseau est si merdique au palais'";
+        var jane = text.length;
+       // A noter qu'on peut utiliser la methode concat ici 
+       // document.write("Longueur: ".concat(jane));
+    
+    &lt;/script&gt;
+    
+    </code>
+    </pre>
+    <i>
+    Sortie👉🏽
+    </i>
+    <script>
+        let text= "Jane déclare : 'ho merde ! pourquoi le réseau est si merdique au palais'";
+        let jane = text.length;
+         document.write( "Longueur: " + jane );
+         //A noter qu'on peut utiliser la methode concat ici 
+         //document.write("Longueur: ".concat(jane));
+</script>
+
+<dl>
+        <dt>charAt</dt>
+        <dd>La méthode <b>charAt()</b> renvoie le caractère à un index spécifié dans une chaîne</dd>
+    </dl>
+    <i>Exemple</i>
+    <pre>
+    <code class="language-javascript">
+        &lt;script&gt;
+        let wifi = "Absurdia2.0@ est le code du wifi du palais";
+        var code = wifi.charAt(3);
+    
+    &lt;/script&gt;
+    
+    </code>
+    </pre>
+    <i>Sortie👉🏽</i>
+     <script>
+        let wifi = "Absurdia2.0@ est le code du wifi du palais";
+        var code = wifi.charAt(3);
+          document.write( "le caractére à l'index 3 est : " + code );
+    
+   </script>
+    
+   <dl>
+        <dt>splice</dt>
+        <dd>extrait une partie d'une chaîne et renvoie la partie extraite dans une nouvelle chaîne<dl>
+    </dl>
+    <i>Exemple</i>
+    <pre>
+    <code class="language-javascript">
+        &lt;script&gt;
+        let Techna = "sans moi, il n'y a pas de techno à Absurdia ni à Oria";
+        var sousChaine = Techna.slice(0, 6);
+        document.write( "Techna nous saoule, on prend qu'une partie de son speach : " + sousChaine);
+     // vous pouvez aussi utilisé substring qui produit un resultat similaire sauf que  les valeurs de début et de fin inférieures à 0 sont traitées comme 0.😉
+    
+    &lt;/script&gt;
+    
+    </code>
+    </pre>
+    <i>Sortie👉🏽</i>
+     <script>
+        let Techna = "sans moi, il n'y a pas de techno à Absurdia ni à Oria";
+       var sousChaine = Techna.slice(0, 9);
+          document.write( "Techna nous saoule, on prend qu'une partie de son speach : " + sousChaine);
+</script>
+<br><br>
+          <dl>
+        <dt>Les fréres contraires : <code>ToUpperCase()</code> et <code>toLowerCase() </code></dt>
+        <dd>Pendant que toUpperCase() convertit en majuscules, toLowerCase() fait le contraire. Ils ne s'entendent pas, mais ils se kiffent quand même. 😏</dd>
+    </dl>
+
+    <i>Exemple</i>
+    <pre>
+    <code class="language-javascript">
+        &lt;script&gt;
+        let Valerie = "je parle comme je veux, ok ?";
+       let  crier = Valerie.toUpperCase();
+        //la Valerie crie, elle péte les plombs 
+       let chuchoter = Valerie.toLowerCase();
+        //C'est mieux , elle le dit quand meme doucement. Bravo val !
+        document.write("Valerie crie : "+ crier);
+        document.write("Valerie grogne mais doucement : " + chuchoter);
+    
+    &lt;/script&gt;
+    
+    </code>
+    </pre>
+
+    <i>Sortie👉🏽</i>
+
+     <script>
+        let Valerie = "je parle comme je veux, ok ";
+       let  crier = Valerie.toUpperCase();
+        //la Valerie crie, elle péte les plombs 
+       let chuchoter = Valerie.toLowerCase();
+        //C'est mieux , elle le dit quand meme doucement. Bravo val !
+        document.write( "<br>" + "Valerie crie : " + crier + "<br>"); 
+        document.write( "Valerie grogne mais doucement : "+ chuchoter);
+    
+   </script>
+    
+   
+    </div>
+    <div>
+    <a href="citation.html" class="btn-final">Au Suivant</a>
+    </div>
+    
+</div>
+    <footer style="background-color: blue; color: white; padding: 20px; margin: 20px;">
+        Creér avec la passion d'apprendre et de transmettre 🙌🏾. Souleymane THIAO &copy;
+    </footer>
+
+    
+   
+<!-- Prism JS pour le traitement -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <!-- Langages additionnels si besoin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

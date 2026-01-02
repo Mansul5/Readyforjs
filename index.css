@@ -1,0 +1,119 @@
+ body {
+             font-family: 'JetBrains Mono', monospace;
+            background-color: #f8f4f5;
+            color: #0f0e0e;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #f0f4f8;
+            border: 12px dashed #3498db;
+            padding: 10px;
+            text-align: center;
+             font-size: 6rem; /* ÉNORME */
+            font-weight: bold;
+             background-color: green;
+            border-radius: 10px;
+        }
+        /*navigation */
+
+    nav{
+    display: flex;
+    gap: 20px; 
+}
+nav a{
+    color: blue; 
+    font-size: 1.5rem;
+
+}
+
+        h2 {
+            color: #2980b9;
+        }
+        p {
+            line-height: 1.6;
+        }
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 4px;
+            border-radius: 4px;
+           
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #titre {
+ 
+  font-size: 1.5rem;
+  color: #ff6ec7;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #ff6ec7;
+  width: fit-content;
+
+
+
+
+}
+table  {
+    border: 2px solid rgb(10, 10, 19);
+    border-collapse: collapse;
+    padding: 20px;
+    margin : 20px;
+    color: white;
+}
+tr  {
+  border: 2px solid rgb(10, 10, 19) ;
+  padding: 20px;
+    margin : 20px;
+ background-color: black;
+ 
+   
+  
+}
+td {
+  border: 2px solid rgb(10, 10, 19) ;   
+   
+    padding: 20px;
+    margin : 20px;
+   
+}
+#head {
+    background-color: blue;
+}
+li{
+    font-weight: 100;
+    color: #ff6ec7;
+}
+.italique{
+  
+    color: orange;
+
+}
+#glow{
+    text-decoration: underline;
+    text-shadow: #31333a ;
+}
+.btn-final {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #080258;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;;
+}
+.btn-final:hover {
+background-color: #91045b;
+color:white;
+text-decoration: underline;
+transition: 1.5s; 
+}

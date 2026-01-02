@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Météo Locale - Expérimentation JS</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="meteo.css">
+       
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="citation.html">Citations</a>
+            <a href="meteo.html">Méteo</a>
+        </nav>
+    </header>
+
+    <div class="header">
+        <h1>🌤️ MÉTÉO LOCALE - EXPÉRIMENTATION JS</h1>
+        <p>Géolocalisation • API • Async/Await</p>
+    </div>
+
+    <div class="container">
+        <!-- Zone de contrôle -->
+        <div class="controls">
+            <button id="getLocationBtn">📍 Ma Position</button>
+            <button id="getWeatherBtn" disabled>🌡️ Météo Actuelle</button>
+            <button id="refreshBtn" disabled>🔄 Actualiser</button>
+        </div>
+
+        <!-- Zone de chargement -->
+        <div id="loadingDiv" class="loading" style="display: none;">
+            Récupération des données...
+        </div>
+
+        <!-- Zone d'erreur -->
+        <div id="errorDiv" class="error" style="display: none;"></div>
+
+        <!-- Carte météo -->
+        <div id="weatherCard" class="weather-card">
+            <div class="location-info">
+                <div class="location-name" id="locationName">--</div>
+                <div class="coordinates" id="coordinates">Coordonnées : --, --</div>
+            </div>
+
+            <div class="weather-main">
+                <div class="temperature-display">
+                    <div class="weather-icon" id="weatherIcon">⛅</div>
+                    <div class="temperature" id="temperature">--°</div>
+                    <div id="description">--</div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Ressenti</div>
+                        <div class="detail-value" id="feelsLike">--°C</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Humidité</div>
+                        <div class="detail-value" id="humidity">--%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Pression</div>
+                        <div class="detail-value" id="pressure">-- hPa</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Vent</div>
+                        <div class="detail-value" id="wind">-- km/h</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informations sur l'API -->
+        <div class="api-info">
+            <h3>🧠 Concepts JavaScript utilisés :</h3>
+            <p>• <code>navigator.geolocation.getCurrentPosition()</code> - Géolocalisation</p>
+            <p>• <code>fetch()</code> avec <code>async/await</code> - Requêtes API</p>
+            <p>• <code>Promise</code> - Gestion asynchrone</p>
+            <p>• Gestion d'erreurs avec <code>try/catch</code></p>
+            <p>• Manipulation du DOM dynamique</p>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let userLocation = null;
+        
+        // Clé API OpenWeatherMap (remplace par la tienne)
+        const lat = 14.6928;
+const lon = -17.4467;
+        const API_KEY = 'd06011aef506ec17f9f78bc72fe97838'; // ⚠️ Utilise une vraie clé pour tester
+        const API_BASE = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=fr`;
+
+        // Éléments DOM
+        const getLocationBtn = document.getElementById('getLocationBtn');
+        const getWeatherBtn = document.getElementById('getWeatherBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const loadingDiv = document.getElementById('loadingDiv');
+        const errorDiv = document.getElementById('errorDiv');
+        const weatherCard = document.getElementById('weatherCard');
+
+        // 🌍 ÉTAPE 1 : Géolocalisation
+        async function getUserLocation() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject(new Error('Géolocalisation non supportée'));
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        const { latitude, longitude } = position.coords;
+                        resolve({ lat: latitude, lon: longitude });
+                    },
+                    error => {
+                        reject(new Error('Impossible d\'obtenir la position'));
+                    },
+                    { timeout: 10000, enableHighAccuracy: true }
+                );
+            });
+        }
+
+        // 🌡️ ÉTAPE 2 : Récupération données météo
+        async function getWeatherData(lat, lon) {
+            const url = `${API_BASE}?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=fr`;
+            
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Erreur API: ${response.status}`);
+            }
+            
+            return await response.json();
+        }
+
+        // 🎨 ÉTAPE 3 : Affichage des données
+        function displayWeather(data) {
+            const { main, weather, wind, name, coord } = data;
+
+            // Informations de localisation
+            document.getElementById('locationName').textContent = name;
+            document.getElementById('coordinates').textContent = 
+                `Coordonnées : ${coord.lat.toFixed(2)}, ${coord.lon.toFixed(2)}`;
+
+            // Température principale
+            document.getElementById('temperature').textContent = `${Math.round(main.temp)}°`;
+            document.getElementById('description').textContent = weather[0].description;
+
+            // Détails
+            document.getElementById('feelsLike').textContent = `${Math.round(main.feels_like)}°C`;
+            document.getElementById('humidity').textContent = `${main.humidity}%`;
+            document.getElementById('pressure').textContent = `${main.pressure} hPa`;
+            document.getElementById('wind').textContent = `${Math.round(wind.speed * 3.6)} km/h`;
+
+            // Icône météo
+            const iconMap = {
+                '01d': '☀️', '01n': '🌙',
+                '02d': '⛅', '02n': '☁️',
+                '03d': '☁️', '03n': '☁️',
+                '04d': '☁️', '04n': '☁️',
+                '09d': '🌧️', '09n': '🌧️',
+                '10d': '🌦️', '10n': '🌧️',
+                '11d': '⛈️', '11n': '⛈️',
+                '13d': '❄️', '13n': '❄️',
+                '50d': '🌫️', '50n': '🌫️'
+            };
+            
+            document.getElementById('weatherIcon').textContent = 
+                iconMap[weather[0].icon] || '🌤️';
+
+            // Afficher la carte
+            weatherCard.classList.add('active');
+        }
+
+        // 🔧 ÉTAPE 4 : Gestion des erreurs et UI
+        function showLoading(show) {
+            loadingDiv.style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // 📍 Gestionnaire : Obtenir la position
+        getLocationBtn.addEventListener('click', async () => {
+            try {
+                getLocationBtn.disabled = true;
+                showLoading(true);
+
+                userLocation = await getUserLocation();
+                
+                getLocationBtn.textContent = '✅ Position obtenue';
+                getWeatherBtn.disabled = false;
+                refreshBtn.disabled = false;
+
+            } catch (error) {
+                showError(error.message);
+                getLocationBtn.textContent = '❌ Erreur position';
+            } finally {
+                showLoading(false);
+                getLocationBtn.disabled = false;
+            }
+        });
+
+        // 🌡️ Gestionnaire : Obtenir la météo
+        async function fetchWeather() {
+            if (!userLocation) return;
+
+            try {
+                showLoading(true);
+                
+                const weatherData = await getWeatherData(
+                    userLocation.lat, 
+                    userLocation.lon
+                );
+                
+                displayWeather(weatherData);
+
+            } catch (error) {
+                if (error.message.includes('401')) {
+                    showError('⚠️ Clé API invalide - Remplace "demo_key" par ta vraie clé OpenWeatherMap');
+                } else {
+                    showError('Erreur lors de la récupération météo');
+                }
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        getWeatherBtn.addEventListener('click', fetchWeather);
+        refreshBtn.addEventListener('click', fetchWeather);
+
+        // 💡 Message d'aide au démarrage
+        setTimeout(() => {
+            if (!userLocation) {
+                showError('💡 Clique sur "Ma Position" pour commencer !');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
