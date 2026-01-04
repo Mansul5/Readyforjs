@@ -6,9 +6,11 @@
     <title>Météo Locale - Expérimentation JS</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="meteo.css">
-       
+    <script src= "config.js"></script>
 </head>
+
 <body>
+
     <header>
         <nav>
             <a href="index.html">Home</a>
@@ -88,10 +90,11 @@
         // Variables globales
         let userLocation = null;
         
-        // Clé API OpenWeatherMap (remplace par la tienne)
+        //gestion api 
+        
         const lat = 14.6928;
-const lon = -17.4467;
-        const API_KEY = 'd06011aef506ec17f9f78bc72fe97838'; // ⚠️ Utilise une vraie clé pour tester
+        const lon = -17.4467;
+        const API_KEY = CONFIG.apikey;
         const API_BASE = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=fr`;
 
         // Éléments DOM
@@ -102,7 +105,7 @@ const lon = -17.4467;
         const errorDiv = document.getElementById('errorDiv');
         const weatherCard = document.getElementById('weatherCard');
 
-        // 🌍 ÉTAPE 1 : Géolocalisation
+        // ÉTAPE 1 : Géolocalisation (avec diagnostics)
         async function getUserLocation() {
             return new Promise((resolve, reject) => {
                 if (!navigator.geolocation) {
@@ -116,9 +119,29 @@ const lon = -17.4467;
                         resolve({ lat: latitude, lon: longitude });
                     },
                     error => {
-                        reject(new Error('Impossible d\'obtenir la position'));
+                        // Log natif pour le debug
+                        console.error('Geolocation error:', error);
+
+                        // Fournir un message utilisateur plus explicite selon le code d'erreur
+                        let message = '';
+                        switch (error.code) {
+                            case error.PERMISSION_DENIED:
+                                message = "Permission refusée — autorisez la géolocalisation dans le navigateur.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                message = "Position indisponible — impossible de récupérer la localisation.";
+                                break;
+                            case error.TIMEOUT:
+                                message = "Délai dépassé — l'obtention de la position a pris trop de temps.";
+                                break;
+                            default:
+                                message = "Erreur inconnue lors de la récupération de la position.";
+                        }
+
+                        reject(new Error(message + (error.message ? ' (' + error.message + ')' : '')));
                     },
-                    { timeout: 10000, enableHighAccuracy: true }
+                    // Timeout augmenté et précision élevée désactivée pour éviter longues attentes
+                    { timeout: 20000, enableHighAccuracy: false }
                 );
             });
         }
@@ -187,11 +210,32 @@ const lon = -17.4467;
             }, 5000);
         }
 
-        // 📍 Gestionnaire : Obtenir la position
+        // 📍 Gestionnaire : Obtenir la position (avec vérifications)
         getLocationBtn.addEventListener('click', async () => {
             try {
                 getLocationBtn.disabled = true;
                 showLoading(true);
+
+                // Vérifier si le fichier est servi via file:// -> géolocalisation bloquée
+                if (location.protocol === 'file:') {
+                    showError('Géolocalisation nécessite HTTP/HTTPS. Servez la page via http://localhost/... (XAMPP).');
+                    console.warn('Page ouverte en file://, la géolocalisation nécessite HTTP/HTTPS');
+                    return;
+                }
+
+                // Vérifier l'état de la permission si l'API Permissions est disponible
+                if (navigator.permissions && navigator.permissions.query) {
+                    try {
+                        const perm = await navigator.permissions.query({ name: 'geolocation' });
+                        console.log('Permission geolocation:', perm.state);
+                        if (perm.state === 'denied') {
+                            showError('La permission de géolocalisation est refusée. Activez-la dans les paramètres du navigateur.');
+                            return;
+                        }
+                    } catch (permErr) {
+                        console.warn('Impossible de lire l\'état des permissions:', permErr);
+                    }
+                }
 
                 userLocation = await getUserLocation();
                 
@@ -200,7 +244,8 @@ const lon = -17.4467;
                 refreshBtn.disabled = false;
 
             } catch (error) {
-                showError(error.message);
+                console.error('Erreur lors de l\'obtention de la position:', error);
+                showError(error.message || 'Impossible d\'obtenir la position');
                 getLocationBtn.textContent = '❌ Erreur position';
             } finally {
                 showLoading(false);
