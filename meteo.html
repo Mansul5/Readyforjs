@@ -75,7 +75,7 @@
             </div>
         </div>
 
-        <!-- Informations sur l'API -->
+        <!-- Information sur l'api -->
         <div class="api-info">
             <h3>🧠 Concepts JavaScript utilisés :</h3>
             <p>• <code>navigator.geolocation.getCurrentPosition()</code> - Géolocalisation</p>
@@ -97,7 +97,7 @@
         const API_KEY = CONFIG.apikey;
         const API_BASE = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=fr`;
 
-        // Éléments DOM
+        // Éléments dom
         const getLocationBtn = document.getElementById('getLocationBtn');
         const getWeatherBtn = document.getElementById('getWeatherBtn');
         const refreshBtn = document.getElementById('refreshBtn');
@@ -105,7 +105,7 @@
         const errorDiv = document.getElementById('errorDiv');
         const weatherCard = document.getElementById('weatherCard');
 
-        // ÉTAPE 1 : Géolocalisation (avec diagnostics)
+        // ÉTAPE 1 : Géolocalisation (avec diagnostic)
         async function getUserLocation() {
             return new Promise((resolve, reject) => {
                 if (!navigator.geolocation) {
@@ -146,7 +146,7 @@
             });
         }
 
-        // 🌡️ ÉTAPE 2 : Récupération données météo
+        // ÉTAPE 2 : Récupération données météo
         async function getWeatherData(lat, lon) {
             const url = `${API_BASE}?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=fr`;
             
@@ -197,7 +197,7 @@
             weatherCard.classList.add('active');
         }
 
-        // 🔧 ÉTAPE 4 : Gestion des erreurs et UI
+        // ÉTAPE 4 : Gestion des erreur ui
         function showLoading(show) {
             loadingDiv.style.display = show ? 'block' : 'none';
         }
@@ -210,7 +210,7 @@
             }, 5000);
         }
 
-        // 📍 Gestionnaire : Obtenir la position (avec vérifications)
+        //  Gestionnaire : Obtenir la position (avec vérifications)
         getLocationBtn.addEventListener('click', async () => {
             try {
                 getLocationBtn.disabled = true;
@@ -253,7 +253,7 @@
             }
         });
 
-        // 🌡️ Gestionnaire : Obtenir la météo
+        // Gestionnaire : Obtenir la météo
         async function fetchWeather() {
             if (!userLocation) return;
 
@@ -281,7 +281,7 @@
         getWeatherBtn.addEventListener('click', fetchWeather);
         refreshBtn.addEventListener('click', fetchWeather);
 
-        // 💡 Message d'aide au démarrage
+        // Message d'aide au démarrage
         setTimeout(() => {
             if (!userLocation) {
                 showError('💡 Clique sur "Ma Position" pour commencer !');
